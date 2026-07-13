@@ -38,6 +38,7 @@ donut-admin/
 │        ├─ donut-system-entity/ # 系统与论坛实体
 │        ├─ donut-system-remote/ # 模块调用接口
 │        └─ donut-system-service/# 系统管理与论坛业务实现
+├─ images/										 # 存放演示画面图片
 ├─ donut-admin-web/              # 后台管理端
 ├─ college-forum/                # uni-app 校园论坛用户端
 ├─ db/
@@ -235,17 +236,17 @@ docker compose down
 
 ## 演示画面
 
-![](D:\Project\project\donut-admin\images\image-20260713222125241.png)
+![](./images/image-20260713222125241.png)
 
-![image-20260713222450723](D:\Project\project\donut-admin\images\image-20260713222450723.png)
+![image-20260713222450723](./images/image-20260713222450723.png)
 
-![image-20260713222524885](D:\Project\project\donut-admin\images\image-20260713222524885.png)
+![image-20260713222524885](./images/image-20260713222524885.png)
 
-![image-20260713222701340](D:\Project\project\donut-admin\images\image-20260713222701340.png)
+![image-20260713222701340](./images/image-20260713222701340.png)
 
-![image-20260713222713289](D:\Project\project\donut-admin\images\image-20260713222713289.png)
+![image-20260713222713289](./images/image-20260713222713289.png)
 
-![image-20260713222732061](D:\Project\project\donut-admin\images\image-20260713222732061.png)
+![image-20260713222732061](./images/image-20260713222732061.png)
 
-![image-20260713222755238](D:\Project\project\donut-admin\images\image-20260713222755238.png)
+![image-20260713222755238](./images/image-20260713222755238.png)
 
