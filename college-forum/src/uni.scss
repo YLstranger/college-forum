@@ -1,0 +1,184 @@
+/**
+ * uni-app global design tokens
+ */
+
+/* color */
+$uni-color-primary: #ff6f61;
+$uni-color-primary-light: #ff9c7f;
+$uni-color-primary-dark: #db5144;
+$uni-color-success: #3ccf91;
+$uni-color-warning: #ffca57;
+$uni-color-error: #ff6f61;
+$uni-color-info: #4b6bfb;
+
+$campus-primary: #ff6f61;
+$campus-secondary: #4b6bfb;
+$campus-accent: #3ccf91;
+$campus-warm: #ffca57;
+$campus-success: #3ccf91;
+$campus-warning: #ffca57;
+$campus-error: #ff6f61;
+$campus-sky: #8fd3ff;
+$campus-ink: #1f2440;
+$campus-mist: #eef3ff;
+
+/* text */
+$uni-text-color: #27304d;
+$uni-text-color-secondary: #59627f;
+$uni-text-color-tertiary: #8b93ab;
+$uni-text-color-disabled: #c8cede;
+$uni-text-color-inverse: #ffffff;
+$uni-text-color-placeholder: #98a2bd;
+
+/* background */
+$uni-bg-color: #ffffff;
+$uni-bg-color-page: #f5f7ff;
+$uni-bg-color-grey: #f2f5ff;
+$uni-bg-color-hover: #e9efff;
+$uni-bg-color-mask: rgba(31, 36, 64, 0.4);
+$uni-bg-color-disabled: #f6f8ff;
+
+/* border */
+$uni-border-color: #dbe3ff;
+$uni-border-color-light: #ecf1ff;
+$uni-border-color-dark: #bcc7e9;
+
+/* typography */
+$uni-font-size-xs: 12px;
+$uni-font-size-sm: 14px;
+$uni-font-size-base: 16px;
+$uni-font-size-lg: 18px;
+$uni-font-size-xl: 20px;
+$uni-font-size-xxl: 24px;
+
+$uni-font-weight-regular: 400;
+$uni-font-weight-medium: 500;
+$uni-font-weight-semibold: 600;
+$uni-font-weight-bold: 700;
+
+$uni-line-height-tight: 1.4;
+$uni-line-height-normal: 1.6;
+$uni-line-height-loose: 1.8;
+
+/* image */
+$uni-img-size-xs: 20px;
+$uni-img-size-sm: 24px;
+$uni-img-size-base: 32px;
+$uni-img-size-lg: 48px;
+$uni-img-size-xl: 64px;
+$uni-img-size-xxl: 96px;
+
+/* radius */
+$uni-border-radius-xs: 4px;
+$uni-border-radius-sm: 8px;
+$uni-border-radius-base: 16px;
+$uni-border-radius-lg: 24px;
+$uni-border-radius-circle: 50%;
+
+/* spacing */
+$uni-spacing-xs: 4px;
+$uni-spacing-sm: 8px;
+$uni-spacing-base: 16px;
+$uni-spacing-lg: 24px;
+$uni-spacing-xl: 32px;
+
+$uni-spacing-row-xs: 4px;
+$uni-spacing-row-sm: 8px;
+$uni-spacing-row-base: 16px;
+$uni-spacing-row-lg: 24px;
+$uni-spacing-row-xl: 32px;
+
+$uni-spacing-col-xs: 4px;
+$uni-spacing-col-sm: 8px;
+$uni-spacing-col-base: 16px;
+$uni-spacing-col-lg: 24px;
+$uni-spacing-col-xl: 32px;
+
+/* opacity */
+$uni-opacity-disabled: 0.3;
+$uni-opacity-hover: 0.8;
+$uni-opacity-active: 0.6;
+
+/* shadow */
+$uni-shadow-sm: 0 10px 30px rgba(49, 71, 135, 0.08);
+$uni-shadow-base: 0 16px 40px rgba(49, 71, 135, 0.12);
+$uni-shadow-lg: 0 24px 60px rgba(49, 71, 135, 0.16);
+$uni-shadow-xl: 0 32px 80px rgba(31, 36, 64, 0.2);
+
+/* motion */
+$uni-animation-fast: 200ms;
+$uni-animation-base: 300ms;
+$uni-animation-slow: 500ms;
+
+$uni-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+$uni-easing-emphasized: cubic-bezier(0.4, 0, 0, 1);
+$uni-easing-elastic: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+/* content */
+$uni-color-title: #27304d;
+$uni-font-size-title: 20px;
+$uni-color-subtitle: #59627f;
+$uni-font-size-subtitle: 18px;
+$uni-color-paragraph: #38405e;
+$uni-font-size-paragraph: 16px;
+
+@mixin transition($property: all, $duration: $uni-animation-base, $easing: $uni-easing-standard) {
+  transition: $property $duration $easing;
+}
+
+@mixin elevation($level: 1) {
+  @if $level == 1 {
+    box-shadow: $uni-shadow-sm;
+  } @else if $level == 2 {
+    box-shadow: $uni-shadow-base;
+  } @else if $level == 3 {
+    box-shadow: $uni-shadow-lg;
+  } @else if $level == 4 {
+    box-shadow: $uni-shadow-xl;
+  }
+}
+
+@mixin text-ellipsis($lines: 1) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  @if $lines > 1 {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+  } @else {
+    white-space: nowrap;
+  }
+}
+
+@mixin button-hover {
+  @include transition();
+  &:hover {
+    transform: translateY(-2px);
+    @include elevation(2);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin card-hover {
+  @include transition(transform box-shadow, $uni-animation-base);
+  &:hover {
+    transform: translateY(-4px);
+    @include elevation(2);
+  }
+}
+
+@mixin frosted-card($opacity: 0.82) {
+  background: rgba(255, 255, 255, $opacity);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: $uni-shadow-base;
+  backdrop-filter: blur(18px);
+}
+
+@mixin section-shell {
+  position: relative;
+  border-radius: 28rpx;
+  overflow: hidden;
+  @include frosted-card();
+}
