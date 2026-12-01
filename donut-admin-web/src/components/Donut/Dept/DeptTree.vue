@@ -7,7 +7,6 @@
       treeWrapperClassName="h-[calc(100%-35px)] overflow-auto"
       :clickRowToExpand="false"
       :treeData="treeData"
-      :fieldNames="{ key: 'id', title: 'deptName' }"
       @select="handleSelect"
     />
   </div>
@@ -16,7 +15,7 @@
   import { onMounted, ref } from 'vue';
 
   import { BasicTree, TreeItem } from '@/components/Tree';
-  import { enableTreeApi } from '@/api/system/dept';
+  import { enableTreeApi, type DeptNode } from '@/api/system/dept';
 
   defineOptions({ name: 'DeptTree' });
 
@@ -30,14 +29,18 @@
 
   const emit = defineEmits(['select']);
 
-  const treeData = ref<Recordable[]>([]);
+  const treeData = ref<TreeItem[]>([]);
+
+  function toTreeItem(node: DeptNode): TreeItem {
+    return { ...node, key: node.id, title: node.deptName, children: node.children?.map(toTreeItem) };
+  }
 
   async function fetch() {
     treeData.value = [];
     if (props.extends == 1) {
-      treeData.value = [{ id: 0, deptName: '全局' }];
+      treeData.value = [{ key: 0, title: '全局' }];
     }
-    treeData.value = treeData.value.concat((await enableTreeApi()) as unknown as TreeItem[]);
+    treeData.value = treeData.value.concat((await enableTreeApi()).map(toTreeItem));
   }
 
   function handleSelect(keys) {

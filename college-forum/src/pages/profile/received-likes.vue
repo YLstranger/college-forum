@@ -70,7 +70,7 @@ onShow(() => {
 .relation-page {
   min-height: 100vh;
   padding: 24rpx;
-  background: #f7f8ff;
+  background: $uni-bg-color-page;
 }
 
 .hero-card,

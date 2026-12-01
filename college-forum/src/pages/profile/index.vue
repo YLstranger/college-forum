@@ -1,10 +1,9 @@
 <template>
-  <page-meta page-style="background-color: #f7f8ff;"></page-meta>
   <view class="profile-page">
     <view v-if="user" class="profile-content">
       <view class="hero-card">
         <image v-if="user.backgroundUrl" :src="user.backgroundUrl" mode="aspectFill" class="hero-bg" />
-        <view class="hero-mask"></view>
+        <view v-if="user.backgroundUrl" class="hero-mask"></view>
 
         <view class="hero-main">
           <view class="hero-header">
@@ -26,9 +25,9 @@
                   <view class="bio-edit-btn" @click="openBioEditor">编辑简介</view>
                 </view>
 
-                <text class="user-bio">{{ user.bio || "这个同学还没有填写个人简介。" }}</text>
+                <text v-if="user.bio" class="user-bio">{{ user.bio }}</text>
 
-                <view class="identity-group">
+                <view v-if="profileCollege || profileMajor || profileGrade" class="identity-group">
                   <view v-if="profileCollege" class="identity-chip">
                     <text class="chip-value">{{ profileCollege }}</text>
                   </view>
@@ -62,29 +61,17 @@
 
       <view class="entry-grid entry-grid-three">
         <view class="entry-card" @click="goLikes">
-          <view class="entry-icon-shell entry-icon-shell-yellow">
-            <view class="entry-icon">
-              <image :src="likeThumbIcon" mode="aspectFit" class="entry-icon-image" />
-            </view>
-          </view>
+          <uni-icons type="heart" size="22" color="#405d58" />
           <text class="entry-name">点赞</text>
         </view>
 
         <view class="entry-card" @click="goCollections">
-          <view class="entry-icon-shell entry-icon-shell-coral">
-            <view class="entry-icon">
-              <image :src="favoriteBookmarkIcon" mode="aspectFit" class="entry-icon-image" />
-            </view>
-          </view>
+          <uni-icons type="star" size="22" color="#405d58" />
           <text class="entry-name">收藏</text>
         </view>
 
         <view class="entry-card" @click="goHistory">
-          <view class="entry-icon-shell entry-icon-shell-blue">
-            <view class="entry-icon">
-              <image :src="historyClockIcon" mode="aspectFit" class="entry-icon-image" />
-            </view>
-          </view>
+          <uni-icons type="eye" size="22" color="#405d58" />
           <text class="entry-name">浏览历史</text>
         </view>
       </view>
@@ -93,7 +80,6 @@
         <view class="section-heading">
           <view>
             <text class="section-title">我的帖子</text>
-            <text class="section-subtitle">最近发布的内容都会收在这里</text>
           </view>
           <text class="section-action" @click="goPublish">发布新帖</text>
         </view>
@@ -114,7 +100,6 @@
 
         <view v-else class="empty-panel">
           <text class="empty-title">你还没有发布内容</text>
-          <text class="empty-desc">可以先发第一篇帖子，把个人主页慢慢充实起来。</text>
         </view>
       </view>
 
@@ -182,9 +167,6 @@ import {type CurrentUser, currentUserApi, updateUserBioApi} from "@/api/user";
 import {myPostListApi, type PostItem} from "@/api/post";
 import {ensureAuthorized} from "@/utils/auth";
 import PostCard from "@/components/PostCard.vue";
-import favoriteBookmarkIcon from "@/static/profile/favorite_bookmark_icon.png";
-import historyClockIcon from "@/static/profile/history_clock_icon.png";
-import likeThumbIcon from "@/static/profile/like_thumb_icon.png";
 
 const user = ref<CurrentUser | null>(null);
 const posts = ref<PostItem[]>([]);
@@ -201,7 +183,7 @@ const userInitial = computed(() => {
 const parsedMajorParts = computed(() => {
   const majorText = (user.value?.major || "").replace(/\s+/g, " ").trim();
   if (!majorText) {
-    return { grade: "", major: "校园认证" };
+    return { grade: "", major: "" };
   }
   const parts = majorText.split(/\s*[·|/]\s*/).filter(Boolean);
   if (parts.length >= 2) {
@@ -218,7 +200,7 @@ const parsedMajorParts = computed(() => {
 
 const profileCollege = computed(() => user.value?.college || "");
 const profileGrade = computed(() => parsedMajorParts.value.grade || user.value?.grade || "");
-const profileMajor = computed(() => parsedMajorParts.value.major || user.value?.major || "校园认证");
+const profileMajor = computed(() => parsedMajorParts.value.major || user.value?.major || "");
 const hasMorePosts = computed(() => posts.value.length > 2);
 const visiblePosts = computed(() => (postExpanded.value ? posts.value : posts.value.slice(0, 2)));
 
@@ -324,8 +306,8 @@ onShow(() => {
 <style lang="scss" scoped>
 .profile-page {
   min-height: 100vh;
-  padding: calc(var(--status-bar-height) + 18rpx) 24rpx 30rpx;
-  background: #f7f8ff;
+  padding: 18rpx 24rpx 30rpx;
+  background: $uni-bg-color-page;
 }
 
 .profile-content {
@@ -342,7 +324,8 @@ onShow(() => {
 
 .hero-card {
   position: relative;
-  min-height: 448rpx;
+  background: #344e4a;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -527,10 +510,9 @@ onShow(() => {
 
 .hero-stat {
   flex: 1;
-  padding: 20rpx 16rpx;
-  border-radius: 24rpx;
-  background: rgba(255, 255, 255, 0.14);
+  padding: 16rpx 0;
   text-align: center;
+  border-top: 1rpx solid rgba(255,255,255,.25);
 }
 
 .hero-value {
@@ -552,14 +534,19 @@ onShow(() => {
 
 .entry-grid-three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14rpx;
+  gap: 1rpx;
+  overflow: hidden;
+  border-radius: 14rpx;
+  background: $uni-border-color-light;
 }
 
 .entry-card {
-  @include section-shell;
-  padding: 22rpx 12rpx 18rpx;
-  border-radius: 28rpx;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9rpx;
+  min-height: 96rpx;
+  background: white;
 }
 
 .entry-icon-shell {
@@ -637,10 +624,8 @@ onShow(() => {
 }
 
 .entry-name {
-  margin-top: 12rpx;
-  font-size: 22rpx;
-  font-weight: 700;
   color: $uni-text-color;
+  font-size: 25rpx;
 }
 
 .section-card {

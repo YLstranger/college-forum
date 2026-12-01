@@ -14,8 +14,14 @@ export const treeApi = () => {
   return defHttp.get<Recordable[]>({ url: Api.Tree });
 };
 
+export interface DeptNode {
+  id: number | string;
+  deptName: string;
+  children?: DeptNode[];
+}
+
 export const enableTreeApi = () => {
-  return defHttp.get<Recordable[]>({ url: Api.EnableTree });
+  return defHttp.get<DeptNode[]>({ url: Api.EnableTree });
 };
 
 export const saveApi = (data) => {

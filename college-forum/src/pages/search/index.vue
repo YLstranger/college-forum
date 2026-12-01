@@ -2,7 +2,7 @@
   <view class="search-page">
     <view class="search-hero">
       <view class="search-input">
-        <u-icon name="search" size="18" color="#8b93ab"></u-icon>
+        <uni-icons type="search" size="18" color="#8b93ab"></uni-icons>
         <input
           v-model="keyword"
           class="search-field"
@@ -43,7 +43,7 @@
           class="recent-item"
           @click="fillKeyword(item)"
         >
-          <u-icon name="clock" size="16" color="#8b93ab"></u-icon>
+          <uni-icons type="loop" size="16" color="#8b93ab"></uni-icons>
           <text class="recent-text">{{ item }}</text>
         </view>
       </view>

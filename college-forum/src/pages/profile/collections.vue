@@ -67,7 +67,7 @@ onShow(() => {
 .collection-page {
   min-height: 100vh;
   padding: 24rpx;
-  background: #f7f8ff;
+  background: $uni-bg-color-page;
 }
 
 .hero-card,
@@ -82,8 +82,7 @@ onShow(() => {
   gap: 20rpx;
   padding: 28rpx;
   background:
-    radial-gradient(circle at right top, rgba(255, 206, 198, 0.3) 0%, rgba(255, 206, 198, 0) 34%),
-    linear-gradient(135deg, #ff7b6a 0%, #ff9a87 58%, #ffc1b6 100%);
+    $campus-ink;
 }
 
 .hero-title,

@@ -30,7 +30,7 @@ interface BasicStore {
   [PROJ_CFG_KEY]: ProjectConfig;
   [MULTIPLE_TABS_KEY]: RouteLocationNormalized[];
   [TABLE_SETTING_KEY]: Partial<TableSetting>;
-  [PROJ_CFG_TENANT_ID_KEY]: Partial<String>;
+  [PROJ_CFG_TENANT_ID_KEY]: string;
 }
 
 type LocalStore = BasicStore;

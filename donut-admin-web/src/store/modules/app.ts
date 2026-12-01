@@ -22,7 +22,6 @@ import { darkMode } from '@/settings/designSetting';
 import { resetRouter } from '@/router';
 import { deepMerge } from '@/utils';
 import { useSiteInfoStore } from '@/store/modules/siteInfo';
-import { SelectValue } from 'ant-design-vue/es/select';
 
 interface AppState {
   darkMode?: ThemeEnum;
@@ -33,7 +32,7 @@ interface AppState {
   // When the window shrinks, remember some states, and restore these states when the window is restored
   beforeMiniInfo: BeforeMiniState;
   // 当前的租户
-  tenantId: SelectValue
+  tenantId: string;
 }
 let timeId: TimeoutHandle;
 export const useAppStore = defineStore({
@@ -77,7 +76,7 @@ export const useAppStore = defineStore({
       return JSON.parse(localStorage.getItem(API_ADDRESS) || '{}');
     },
     getTenantId(state) {
-      return state.tenantId || localStorage.getItem(PROJ_CFG_TENANT_ID_KEY);
+      return state.tenantId || localStorage.getItem(PROJ_CFG_TENANT_ID_KEY) || '';
     },
   },
   actions: {

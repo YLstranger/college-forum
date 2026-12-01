@@ -1,61 +1,33 @@
 ﻿<template>
-  <page-meta
-    page-style="background: radial-gradient(circle at top left, rgba(143, 211, 255, 0.34), transparent 28%), radial-gradient(circle at top right, rgba(255, 215, 146, 0.24), transparent 24%), linear-gradient(180deg, #f7f8ff 0%, #eef3ff 52%, #f8fbff 100%);"
-  ></page-meta>
   <view class="message-page">
-    <view class="hero-card">
-      <view class="hero-top">
-        <view>
-          <text class="hero-title">消息</text>
-        </view>
-        <image
-          class="hero-action-image"
-          :src="addressBookIcon"
-          mode="aspectFit"
-          @click="goToContacts"
-        ></image>
-      </view>
-
-      <view class="hero-stats">
-        <view class="hero-stat">
-          <text class="hero-stat-value">{{ totalUnread }}</text>
-          <text class="hero-stat-label">未读消息</text>
-        </view>
-        <view class="hero-stat">
-          <text class="hero-stat-value">{{ conversationList.length }}</text>
-          <text class="hero-stat-label">最近会话</text>
-        </view>
-        <view class="hero-stat">
-          <text class="hero-stat-value">{{ noticeTotal }}</text>
-          <text class="hero-stat-label">互动提醒</text>
-        </view>
-      </view>
+    <view class="inbox-tools">
+      <text class="unread-summary">{{ totalUnread ? totalUnread + " 条未读" : "消息已读完" }}</text>
+      <button class="contacts-link" @click="goToContacts"><uni-icons type="person" size="17" color="#405d58" /> 联系人</button>
     </view>
-
     <view class="notice-card">
       <view class="section-header">
         <text class="section-title">通知中心</text>
-        <text class="section-action" @click="clearUnread">清空通知未读</text>
+        <text v-if="noticeTotal" class="section-action" @click="clearUnread">全部已读</text>
       </view>
 
       <view class="notice-grid">
         <view class="notice-item" @click="goToNotice('mention')">
           <view class="notice-icon coral">
-            <image class="notice-icon-image" :src="noticeIconMap.mention" mode="aspectFit"></image>
+            <uni-icons type="chatbubble" size="24" color="#405d58" />
             <view v-if="noticeBadgeCount.mention" class="unread-badge">{{ formatBadgeCount(noticeBadgeCount.mention) }}</view>
           </view>
           <text class="notice-name">@我的</text>
         </view>
         <view class="notice-item" @click="goToNotice('like')">
           <view class="notice-icon yellow">
-            <image class="notice-icon-image" :src="noticeIconMap.like" mode="aspectFit"></image>
+            <uni-icons type="heart" size="24" color="#405d58" />
             <view v-if="noticeBadgeCount.like" class="unread-badge">{{ formatBadgeCount(noticeBadgeCount.like) }}</view>
           </view>
           <text class="notice-name">收到的赞</text>
         </view>
         <view class="notice-item" @click="goToNotice('system')">
           <view class="notice-icon green">
-            <image class="notice-icon-image" :src="noticeIconMap.system" mode="aspectFit"></image>
+            <uni-icons type="notification" size="24" color="#405d58" />
             <view v-if="noticeBadgeCount.system" class="unread-badge">{{ formatBadgeCount(noticeBadgeCount.system) }}</view>
           </view>
           <text class="notice-name">系统通知</text>
@@ -66,8 +38,8 @@
     <view class="conversation-list">
       <view class="list-header">
         <text class="section-title">最近聊天</text>
-        <view class="header-actions">
-          <text class="section-action" @click="clearSessionUnread">一键已读</text>
+        <view v-if="conversationList.length" class="header-actions">
+          <text v-if="sessionUnreadTotal" class="section-action" @click="clearSessionUnread">一键已读</text>
           <text class="section-action" @click="toggleManageMode">{{ manageMode ? "取消" : "批量管理" }}</text>
         </view>
       </view>
@@ -81,12 +53,12 @@
       >
         <view v-if="manageMode" class="selector-wrap" @click.stop="toggleConversationSelection(conversation.id)">
           <view class="selector" :class="{ active: selectedConversationIds.includes(conversation.id) }">
-            <u-icon
+            <uni-icons
               v-if="selectedConversationIds.includes(conversation.id)"
-              name="checkmark"
+              type="checkmarkempty"
               size="12"
               color="#ffffff"
-            ></u-icon>
+            ></uni-icons>
           </view>
         </view>
 
@@ -117,15 +89,15 @@
       </view>
 
       <view v-if="!conversationList.length" class="empty-state">
-        <u-icon name="chat" size="80" color="#c8cede"></u-icon>
+        <uni-icons type="chat" size="38" color="#87938f"></uni-icons>
         <text class="empty-title">还没有聊天记录</text>
-        <text class="empty-subtitle">先去联系人里和同学打个招呼吧</text>
+        <text class="empty-subtitle" @click="goToContacts">从联系人开始聊天</text>
       </view>
 
       <view v-if="manageMode && conversationList.length" class="manage-bar">
         <view class="manage-check-all" @click="toggleSelectAll">
           <view class="selector" :class="{ active: isAllSelected }">
-            <u-icon v-if="isAllSelected" name="checkmark" size="12" color="#ffffff"></u-icon>
+            <uni-icons v-if="isAllSelected" type="checkmarkempty" size="12" color="#ffffff"></uni-icons>
           </view>
           <text class="manage-check-all-text">全选</text>
         </view>
@@ -148,16 +120,6 @@ import {chatSessionListApi, deleteChatSessionApi, readChatSessionApi} from "@/ap
 import {noticeUnreadCountApi, readAllNoticeApi} from "@/api/notice";
 import {connectChatSocket, subscribeChatSocket} from "@/utils/chatSocket";
 import {ensureAuthorized} from "@/utils/auth";
-import addressBookIcon from "@/static/message/address-book.png";
-import noticeAtMe from "@/static/message/at-me.png";
-import noticeReceivedLikes from "@/static/message/received-likes.png";
-import noticeSystem from "@/static/message/system-notice.png";
-
-const noticeIconMap = {
-  mention: noticeAtMe,
-  like: noticeReceivedLikes,
-  system: noticeSystem,
-};
 
 const unreadCount = ref({
   mention: 0,
@@ -448,71 +410,27 @@ onHide(() => {
 <style lang="scss" scoped>
 .message-page {
   min-height: 100vh;
-  padding: calc(var(--status-bar-height) + 20rpx) 24rpx 56rpx;
+  padding: 20rpx 24rpx 56rpx;
   background:
-    radial-gradient(circle at top left, rgba(143, 211, 255, 0.34), transparent 28%),
-    radial-gradient(circle at top right, rgba(255, 215, 146, 0.24), transparent 24%),
-    linear-gradient(180deg, #f7f8ff 0%, #eef3ff 52%, #f8fbff 100%);
+    $uni-bg-color-page;
 }
 
-.hero-card {
-  padding: 28rpx;
-  border-radius: 36rpx;
-  background: linear-gradient(135deg, #4b6bfb 0%, #6f8dff 45%, #8fd3ff 100%);
-  color: #ffffff;
-  box-shadow: 0 24rpx 50rpx rgba(75, 107, 251, 0.24);
-}
-
-.hero-top,
-.hero-stats {
+.inbox-tools {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16rpx;
 }
-
-.hero-title {
-  display: block;
-  font-size: 40rpx;
-  font-weight: 700;
+.unread-summary { font-size: 26rpx; color: #63716e; }
+.contacts-link {
+  margin: 0;
+  padding: 0 18rpx;
+  line-height: 76rpx;
+  border-radius: 12rpx;
+  background: #edf2ef;
+  color: #405d58;
+  font-size: 26rpx;
 }
-
-.hero-action-image {
-  width: 70rpx;
-  height: 70rpx;
-  display: block;
-  margin-top: -2rpx;
-  border-radius: 18rpx;
-  box-shadow: 0 10rpx 18rpx rgba(39, 69, 158, 0.08);
-}
-
-.hero-stats {
-  gap: 16rpx;
-  margin-top: 24rpx;
-}
-
-.hero-stat {
-  flex: 1;
-  padding: 18rpx 16rpx;
-  border-radius: 24rpx;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.hero-stat-value,
-.hero-stat-label {
-  display: block;
-}
-
-.hero-stat-value {
-  font-size: 32rpx;
-  font-weight: 700;
-}
-
-.hero-stat-label {
-  margin-top: 8rpx;
-  font-size: 20rpx;
-  color: rgba(255, 255, 255, 0.78);
-}
-
 .notice-card {
   @include section-shell;
   margin-top: 22rpx;
@@ -551,49 +469,23 @@ onHide(() => {
 }
 
 .notice-item {
-  padding: 18rpx 10rpx 16rpx;
+  padding: 18rpx 0;
   text-align: center;
-  border-radius: 24rpx;
-  background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
-  box-shadow:
-    inset 0 0 0 1rpx rgba(233, 238, 255, 0.92),
-    0 10rpx 20rpx rgba(48, 70, 136, 0.04);
 }
 
 .notice-icon {
   position: relative;
-  width: 96rpx;
-  height: 96rpx;
-  margin: 0 auto 12rpx;
-  border-radius: 28rpx;
+  width: 66rpx;
+  height: 64rpx;
+  margin: 0 auto 8rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow:
-    inset 0 0 0 1rpx rgba(255, 255, 255, 0.92),
-    0 8rpx 18rpx rgba(90, 109, 166, 0.05);
 }
 
-.notice-icon-image {
-  width: 64rpx;
-  height: 64rpx;
-  display: block;
-}
 
-.notice-icon.coral {
-  background: linear-gradient(180deg, #ffffff 0%, #fff8f6 100%);
-  border: 1rpx solid rgba(255, 140, 118, 0.16);
-}
 
-.notice-icon.yellow {
-  background: linear-gradient(180deg, #ffffff 0%, #fffbf4 100%);
-  border: 1rpx solid rgba(255, 188, 82, 0.16);
-}
 
-.notice-icon.green {
-  background: linear-gradient(180deg, #ffffff 0%, #f6fcfa 100%);
-  border: 1rpx solid rgba(98, 200, 166, 0.16);
-}
 
 .unread-badge {
   position: absolute;
@@ -635,11 +527,8 @@ onHide(() => {
   display: flex;
   align-items: center;
   gap: 18rpx;
-  padding: 22rpx;
-  margin-top: 14rpx;
-  margin-bottom: 16rpx;
-  border-radius: 30rpx;
-  @include section-shell;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid $uni-border-color-light;
 }
 
 .selector-wrap {

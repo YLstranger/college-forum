@@ -21,7 +21,7 @@
         </view>
       </view>
       <view v-else class="empty-state">
-        <u-icon name="account" size="64" color="#c8cede"></u-icon>
+        <uni-icons type="person" size="64" color="#c8cede"></uni-icons>
         <text class="empty-title">还没有联系人</text>
         <text class="empty-subtitle">先去主页或广场关注感兴趣的同学。</text>
       </view>
@@ -76,7 +76,7 @@ onShow(async () => {
 }
 
 .hero-card {
-  background: linear-gradient(135deg, #4b6bfb 0%, #8fd3ff 100%);
+  background: $campus-ink;
   color: #fff;
 }
 

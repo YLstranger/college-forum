@@ -1,6 +1,4 @@
 ﻿<template>
-  <page-meta page-style="background:#f6f8ff;"></page-meta>
-
   <view class="detail-page">
     <view class="detail-nav" :style="{ paddingTop: `${statusBarHeight}px` }">
       <view class="detail-nav-bar">
@@ -335,7 +333,7 @@
             </view>
 
             <view v-if="!shareLoading && !shareContacts.length" class="share-empty">
-              <u-icon name="account" size="46" color="#c4cde3"></u-icon>
+              <uni-icons type="person" size="46" color="#c4cde3"></uni-icons>
               <text class="share-empty-title">还没有可分享的好友</text>
               <text class="share-empty-desc">先去广场或主页关注同学，再回来分享帖子。</text>
             </view>
@@ -986,7 +984,7 @@ onLoad(async (options) => {
 .detail-page {
   min-height: 100vh;
   padding: 0 26rpx 0;
-  background: #ffffff;
+  background: $uni-bg-color-page;
   box-sizing: border-box;
 }
 
@@ -1202,7 +1200,7 @@ onLoad(async (options) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ff8c72 0%, #7a78ff 100%);
+  background: $campus-secondary;
   box-shadow: 0 10rpx 22rpx rgba(111, 112, 255, 0.14);
   overflow: hidden;
 }
@@ -1241,11 +1239,12 @@ onLoad(async (options) => {
 }
 
 .post-title {
+  @include cover-title;
   display: block;
   font-size: 42rpx;
   line-height: 1.28;
   font-weight: 700;
-  color: #243869;
+  color: $campus-ink;
   letter-spacing: 0;
 }
 
@@ -1254,7 +1253,7 @@ onLoad(async (options) => {
   margin-top: 20rpx;
   font-size: 30rpx;
   line-height: 54rpx;
-  color: #3e4f7b;
+  color: $uni-text-color;
 }
 
 .cover-image {
@@ -1489,7 +1488,7 @@ onLoad(async (options) => {
 .submit-comment-btn {
   padding: 14rpx 26rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #ff7f73 0%, #6b76ff 100%);
+  background: $campus-secondary;
   color: #ffffff;
   font-size: 22rpx;
   font-weight: 600;
@@ -1881,7 +1880,7 @@ onLoad(async (options) => {
   margin-top: 24rpx;
   padding: 18rpx 34rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #ff7f73 0%, #6b76ff 100%);
+  background: $campus-secondary;
   color: #ffffff;
   font-size: 24rpx;
   font-weight: 600;
@@ -2083,7 +2082,7 @@ onLoad(async (options) => {
 }
 
 .share-submit-btn {
-  background: linear-gradient(135deg, #ff7f73 0%, #6b76ff 100%);
+  background: $campus-secondary;
   color: #ffffff;
 }
 
@@ -2183,7 +2182,7 @@ onLoad(async (options) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ff7f73 0%, #6b76ff 100%);
+  background: $campus-secondary;
   color: #ffffff;
   font-size: 22rpx;
   font-weight: 600;

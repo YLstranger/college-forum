@@ -65,7 +65,7 @@
       </view>
 
       <view v-if="!messageList.length" class="empty-state">
-        <u-icon name="chat" size="72" color="#c8cede"></u-icon>
+        <uni-icons type="chat" size="72" color="#c8cede"></uni-icons>
         <text class="empty-title">还没有消息</text>
         <text class="empty-subtitle">发个招呼，开始这段对话</text>
       </view>
@@ -73,7 +73,7 @@
 
     <view class="composer-bar">
       <view class="composer-input">
-        <u-icon name="edit-pen" size="14" color="#98a1bb"></u-icon>
+        <uni-icons type="compose" size="14" color="#98a1bb"></uni-icons>
         <input
           v-model.trim="draft"
           class="composer-field"
@@ -422,7 +422,7 @@ onHide(() => {
 
 .message-bubble.self {
   border-radius: 24rpx 24rpx 8rpx 24rpx;
-  background: linear-gradient(135deg, #ff6f61 0%, #ff9c7f 100%);
+  background: $campus-secondary;
 }
 
 .message-bubble.shared {

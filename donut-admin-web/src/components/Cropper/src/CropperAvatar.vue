@@ -39,7 +39,7 @@
   import { useI18n } from '@/hooks/web/useI18n';
   import type { ButtonProps } from '@/components/Button';
   import Icon from '@/components/Icon/Icon.vue';
-  import { uploadApi, fileInfoApi } from '@/api/system/upload';
+  import { uploadApi } from '@/api/system/upload';
   import { FileInfo } from '@/api/system/model/uploadModel';
 
   defineOptions({ name: 'CropperAvatar' });

@@ -121,7 +121,7 @@ onShow(() => {
 .profile-edit-page {
   min-height: 100vh;
   padding: 24rpx;
-  background: #f7f8ff;
+  background: $uni-bg-color-page;
 }
 
 .profile-edit-card {

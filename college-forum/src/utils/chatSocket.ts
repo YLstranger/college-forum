@@ -160,27 +160,18 @@ export const connectChatSocket = async () => {
   connectPromise = new Promise<boolean>((resolve) => {
     resolveConnectPromise = resolve;
   });
+  const task = uni.connectSocket({ url, complete() {} }) as unknown as UniApp.SocketTask;
+  socketTask = task;
   connectTimeoutTimer = setTimeout(() => {
-    if (resolveConnectPromise) {
-      console.warn("chat socket connect timeout");
-      resolveConnectPromise(false);
-      resolveConnectPromise = null;
-      connectPromise = null;
-    }
-    connectTimeoutTimer = null;
+    if (socketTask !== task) return;
+    console.warn("chat socket connect timeout");
+    cleanupSocketState();
+    task.close({});
+    scheduleReconnect();
   }, CONNECT_TIMEOUT);
 
-  const task = uni.connectSocket({ url }) as unknown as UniApp.SocketTask;
-  socketTask = task;
-
-  task.onOpen(() => {
-    connected = true;
-    startHeartbeat();
-    console.info("chat socket connected");
-  });
-
   task.onMessage((response) => {
-    if (typeof response.data !== "string") {
+    if (socketTask !== task || typeof response.data !== "string") {
       return;
     }
     try {
@@ -200,6 +191,8 @@ export const connectChatSocket = async () => {
       if (event?.type) {
         if (event.type === "CHAT_CONNECTED" && resolveConnectPromise) {
           clearConnectTimeout();
+          connected = true;
+          startHeartbeat();
           resolveConnectPromise(true);
           resolveConnectPromise = null;
           connectPromise = null;
@@ -212,14 +205,17 @@ export const connectChatSocket = async () => {
   });
 
   task.onClose(() => {
+    if (socketTask !== task) return;
     console.warn("chat socket closed");
     cleanupSocketState();
     scheduleReconnect();
   });
 
   task.onError((error) => {
+    if (socketTask !== task) return;
     console.warn("chat socket error", error);
     cleanupSocketState();
+    task.close({});
     scheduleReconnect();
   });
 
@@ -229,18 +225,9 @@ export const connectChatSocket = async () => {
 export const disconnectChatSocket = () => {
   manuallyClosed = true;
   clearReconnect();
-  clearHeartbeat();
-  clearConnectTimeout();
-  connected = false;
-  if (resolveConnectPromise) {
-    resolveConnectPromise(false);
-    resolveConnectPromise = null;
-  }
-  connectPromise = null;
-  if (socketTask) {
-    socketTask.close({});
-    socketTask = null;
-  }
+  const task = socketTask;
+  cleanupSocketState();
+  task?.close({});
 };
 
 export const subscribeChatSocket = (listener: ChatSocketListener) => {

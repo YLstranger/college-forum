@@ -106,7 +106,7 @@ onShow(() => {
 .manage-page {
   min-height: 100vh;
   padding: 24rpx;
-  background: #f7f8ff;
+  background: $uni-bg-color-page;
 }
 
 .hero-card,
@@ -120,7 +120,7 @@ onShow(() => {
   justify-content: space-between;
   gap: 20rpx;
   padding: 28rpx;
-  background: linear-gradient(135deg, #4b6bfb 0%, #88b7ff 100%);
+  background: $campus-ink;
 }
 
 .hero-title,

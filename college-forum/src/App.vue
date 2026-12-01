@@ -80,15 +80,12 @@ onHide(() => {
 });
 </script>
 
-<style>
+<style lang="scss">
 @import "@/static/iconfont/iconfont.css";
 
 page {
-  background:
-    radial-gradient(circle at top left, rgba(143, 211, 255, 0.42), transparent 28%),
-    radial-gradient(circle at top right, rgba(255, 202, 87, 0.3), transparent 26%),
-    linear-gradient(180deg, #f7f8ff 0%, #eef3ff 45%, #f9fbff 100%);
-  color: #27304d;
+  background: $uni-bg-color-page;
+  color: $uni-text-color;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 

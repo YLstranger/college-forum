@@ -5,8 +5,7 @@
         <view class="hero-card">
           <view class="hero-top">
             <view>
-              <text class="hero-title">广场</text>
-              <text class="hero-subtitle">看看校园里正在发生的新鲜事</text>
+              <text class="hero-title">板块</text>
             </view>
             <view class="sort-anchor">
               <view class="sort-btn" @click="toggleSortMenu">
@@ -21,7 +20,7 @@
                     @click="handleSortChange(option.value)"
                 >
                   <text class="sort-dropdown-text">{{ option.label }}</text>
-                  <u-icon v-if="sortType === option.value" name="checkmark" size="16" color="#4b6bfb"></u-icon>
+                  <uni-icons v-if="sortType === option.value" type="checkmarkempty" size="16" color="#4b6bfb"></uni-icons>
                 </view>
               </view>
             </view>
@@ -51,13 +50,11 @@
       <view class="trend-card">
         <view class="section-head">
           <view>
-            <text class="section-title">广场趋势</text>
-            <text class="section-subtitle">把当前最活跃的话题和圈子收在一起</text>
+            <text class="section-title">板块动态</text>
           </view>
-          <text class="section-tag">实时</text>
+          <button class="trend-toggle" @click="showTrends = !showTrends">{{ showTrends ? "收起" : "展开" }}</button>
         </view>
-
-        <view class="metric-grid">
+        <view v-if="showTrends" class="metric-grid">
           <view
               v-for="item in metrics"
               :key="item.label"
@@ -76,7 +73,7 @@
           </view>
         </view>
 
-        <view class="circle-layout">
+        <view v-if="showTrends" class="circle-layout">
           <view class="circle-main">
             <view class="circle-main-top">
               <text class="circle-kicker">热门圈子</text>
@@ -108,7 +105,7 @@
                   mode="aspectFit"
                   class="circle-side-icon-image"
                 ></image>
-                <u-icon v-else :name="circle.fallbackIcon" size="20" color="#7d89a8"></u-icon>
+                <uni-icons v-else :type="circle.fallbackIcon" size="20" color="#7d89a8"></uni-icons>
               </view>
               <view class="circle-side-info">
                 <text class="circle-side-name">{{ circle.name }}</text>
@@ -126,7 +123,7 @@
               <image :src="post.avatar" mode="aspectFill" class="author-avatar"></image>
               <view>
                 <text class="author-name">{{ post.author }}</text>
-                <text class="author-meta">{{ post.time }} · {{ post.location }}</text>
+                <text class="author-meta">{{ post.time }}</text>
               </view>
             </view>
             <text class="post-topic">{{ post.topic }}</text>
@@ -135,7 +132,7 @@
           <text class="post-title">{{ post.title }}</text>
           <text class="post-summary">{{ post.summary }}</text>
 
-          <view class="post-tags">
+          <view v-if="post.tags.length" class="post-tags">
             <text v-for="tag in post.tags" :key="tag" class="post-tag">#{{ tag }}</text>
           </view>
 
@@ -218,7 +215,6 @@ interface SquarePostCard {
   username?: string;
   avatar: string;
   time: string;
-  location: string;
   topic: string;
   title: string;
   summary: string;
@@ -296,6 +292,8 @@ const currentSortText = computed(() => {
   return sortOptions.find((item) => item.value === sortType.value)?.label ?? "最新发布";
 });
 
+const showTrends = ref(false);
+
 const resolveForumIcon = (forum?: ForumItem | null) => {
   if (!forum) return "";
   return forum.iconUrl || forum.icon || "";
@@ -366,7 +364,7 @@ const mainCircle = computed(() => {
 
 const sideCircles = computed<CircleCard[]>(() => {
   const fallback: CircleCard[] = [
-    { name: "推荐板块", meta: "更多内容持续更新", fallbackIcon: "shopping-bag" },
+    { name: "推荐板块", meta: "更多内容持续更新", fallbackIcon: "shop" },
     { name: "校园动态", meta: "查看最近讨论趋势", fallbackIcon: "map" },
   ];
   const rankedCircleCards: CircleCard[] = rankedForums.value
@@ -375,7 +373,7 @@ const sideCircles = computed<CircleCard[]>(() => {
         name: item.forumName,
         meta: `${formatCompactNumber(item.postCount || 0)} 帖子`,
         icon: resolveForumIcon(item) || undefined,
-        fallbackIcon: index % 2 === 0 ? "shopping-bag" : "map",
+        fallbackIcon: index % 2 === 0 ? "shop" : "map",
       }));
 
   return rankedCircleCards.concat(fallback).slice(0, 2);
@@ -389,12 +387,11 @@ const postList = computed<SquarePostCard[]>(() =>
       username: post.authorName || "匿名同学",
       avatar: post.authorAvatarUrl || post.authorAvatar || buildAvatarPlaceholder(post.authorName),
       time: formatRelativeTime(post.createTime),
-      location: post.forumName || "校园论坛",
       topic: post.forumName || "话题",
       title: post.title,
       summary: post.content,
       followed: Boolean(post.authorFollowed),
-      tags: [post.forumName, post.isEssence ? "精华" : "", post.isTop ? "置顶" : ""].filter(Boolean) as string[],
+      tags: [post.isEssence ? "精华" : "", post.isTop ? "置顶" : ""].filter(Boolean) as string[],
       heat: `浏览 ${post.viewCount || 0}`,
       comments: post.commentCount || 0,
       likes: post.likeCount || 0,
@@ -543,17 +540,17 @@ onPullDownRefresh(() => {
 <style lang="scss" scoped>
 .square-page {
   min-height: 100vh;
-  background: radial-gradient(circle at top left, rgba(188, 221, 255, 0.82), transparent 30%),
-  radial-gradient(circle at top right, rgba(255, 234, 196, 0.72), transparent 28%),
-  linear-gradient(180deg, #f7f9ff 0%, #f5f7ff 52%, #f9fbff 100%);
+  background: $uni-bg-color-page;
 }
 
 .sticky-shell {
   position: sticky;
-  top: 18rpx;
+  top: 0;
   z-index: 40;
   padding: 18rpx 24rpx 0;
 }
+
+.trend-toggle { margin: 0; padding: 0 24rpx; line-height: 76rpx; border-radius: 12rpx; background: $uni-bg-color-grey; color: $campus-secondary; font-size: 26rpx; }
 
 .sticky-gap {
   height: 14rpx;
@@ -568,10 +565,10 @@ onPullDownRefresh(() => {
 .hero-shell,
 .trend-card,
 .post-card {
-  border-radius: 30rpx;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 18rpx 36rpx rgba(69, 86, 146, 0.1);
-  backdrop-filter: blur(12px);
+  padding: 26rpx 24rpx;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1rpx solid $uni-border-color-light;
 }
 
 .hero-shell {
@@ -676,15 +673,15 @@ onPullDownRefresh(() => {
 }
 
 .tab-item {
-  min-width: 128rpx;
-  padding: 18rpx 20rpx 16rpx;
-  border-radius: 22rpx;
-  background: linear-gradient(180deg, rgba(247, 249, 255, 0.96), rgba(239, 243, 255, 0.98));
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8rpx;
+  padding: 18rpx 14rpx;
+  border-bottom: 4rpx solid transparent;
 }
 
 .tab-item.active {
-  background: linear-gradient(135deg, #ff7f73 0%, #ff9c7f 100%);
-  box-shadow: 0 16rpx 28rpx rgba(255, 127, 115, 0.28);
+  border-bottom-color: #375e54;
 }
 
 .tab-name,
@@ -706,7 +703,7 @@ onPullDownRefresh(() => {
 
 .tab-item.active .tab-name,
 .tab-item.active .tab-count {
-  color: #ffffff;
+  color: #30594e;
 }
 
 .trend-card {
@@ -929,13 +926,17 @@ onPullDownRefresh(() => {
 }
 
 .post-list {
+  background: white;
   display: flex;
   flex-direction: column;
   gap: 16rpx;
 }
 
 .post-card {
-  padding: 24rpx 22rpx 22rpx;
+  padding: 26rpx 24rpx;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1rpx solid $uni-border-color-light;
 }
 
 .author-block,
@@ -975,28 +976,25 @@ onPullDownRefresh(() => {
 }
 
 .post-topic {
-  padding: 10rpx 16rpx;
-  border-radius: 999rpx;
-  font-size: 20rpx;
-  color: #43c891;
-  background: rgba(67, 200, 145, 0.12);
+  font-size: 24rpx;
+  color: #48685f;
 }
 
 .post-title {
   display: block;
-  margin-top: 16rpx;
-  font-size: 28rpx;
-  line-height: 1.28;
+  margin-top: 14rpx;
+  font-size: 34rpx;
+  line-height: 1.42;
   font-weight: 700;
   color: #223158;
 }
 
 .post-summary {
-  display: block;
-  margin-top: 10rpx;
-  font-size: 22rpx;
-  line-height: 1.72;
-  color: #5b6786;
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  line-height: 1.55;
+  color: #53625f;
+  @include text-ellipsis(2);
 }
 
 .post-tags {
@@ -1019,11 +1017,8 @@ onPullDownRefresh(() => {
 }
 
 .post-heat {
-  padding: 10rpx 16rpx;
-  border-radius: 999rpx;
-  font-size: 20rpx;
-  color: #ff7f73;
-  background: rgba(255, 127, 115, 0.1);
+  font-size: 24rpx;
+  color: #62736e;
   flex-shrink: 0;
 }
 
@@ -1089,8 +1084,8 @@ onPullDownRefresh(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ff7f73 0%, #ff9c7f 100%);
-  box-shadow: 0 18rpx 34rpx rgba(255, 127, 115, 0.32);
+  background: $campus-ink;
+  box-shadow: 0 4rpx 14rpx rgba(36, 61, 57, 0.16);
 }
 
 .fab-plus {

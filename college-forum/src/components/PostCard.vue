@@ -1,12 +1,18 @@
 <template>
   <view class="post-card" @click="handleClick">
     <view class="post-top">
-      <view class="post-top-spacer"></view>
+      <text v-if="item.authorName" class="post-author">{{ item.authorName }}</text>
+      <text v-if="item.authorName" class="author-separator">·</text>
       <text class="forum-chip" :class="`forum-chip--${chipTone}`">{{ item.forumName || "校园论坛" }}</text>
     </view>
 
-    <text class="post-title">{{ item.title || "未命名帖子" }}</text>
-    <text class="post-summary">{{ item.content || "暂无内容" }}</text>
+    <view class="post-body">
+      <view class="post-copy">
+        <text class="post-title">{{ item.title || "未命名帖子" }}</text>
+        <text v-if="item.content" class="post-summary">{{ item.content }}</text>
+      </view>
+      <image v-if="item.coverUrl" class="post-cover" :src="item.coverUrl" mode="aspectFill" lazy-load />
+    </view>
 
     <view class="post-bottom">
       <view class="post-meta">
@@ -28,12 +34,14 @@ export interface PostCardData {
   title?: string;
   content?: string;
   forumName?: string;
+  authorName?: string;
+  coverUrl?: string;
   viewCount?: number;
   likeCount?: number;
   commentCount?: number;
 }
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     item: PostCardData;
     timeText?: string;
@@ -48,7 +56,6 @@ const emit = defineEmits<{
   click: [];
 }>();
 
-const chipTone = props.chipTone;
 
 const handleClick = () => {
   emit("click");
@@ -57,69 +64,26 @@ const handleClick = () => {
 
 <style lang="scss" scoped>
 .post-card {
-  padding: 20rpx 20rpx 18rpx;
-  border-radius: 24rpx;
-  background: linear-gradient(180deg, #ffffff 0%, $campus-mist 100%);
-  box-shadow:
-    0 10rpx 20rpx rgba(82, 98, 146, 0.045),
-    inset 0 0 0 1rpx rgba(236, 241, 255, 0.9);
+  padding: 24rpx 0;
+  background: white;
 }
-
-.post-top,
-.post-bottom,
-.post-meta {
-  display: flex;
+.post-top, .post-body, .post-bottom, .post-meta { display: flex; }
+.post-top { align-items: baseline; gap: 8rpx; }
+.post-author, .forum-chip {
+  max-width: 48%;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  color: #596a69;
+  @include text-ellipsis(1);
 }
-
-.post-top {
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16rpx;
-}
-
-.post-top-spacer {
-  flex: 1;
-}
-
-.forum-chip {
-  padding: 6rpx 12rpx;
-  border-radius: 999rpx;
-  background: rgba(255, 111, 97, 0.06);
-  border: 1rpx solid rgba(255, 111, 97, 0.08);
-  color: #ff8578;
-  font-size: 20rpx;
-}
-
-.forum-chip--coral {
-  background: rgba(255, 111, 97, 0.06);
-  border-color: rgba(255, 111, 97, 0.08);
-  color: #ff8578;
-}
-
-.forum-chip--blue {
-  background: rgba(95, 142, 255, 0.08);
-  border-color: rgba(95, 142, 255, 0.1);
-  color: #5f8eff;
-}
-
-.forum-chip--amber {
-  background: rgba(255, 180, 84, 0.1);
-  border-color: rgba(255, 180, 84, 0.12);
-  color: #f39a2f;
-}
-
-.forum-chip--violet {
-  background: rgba(107, 118, 255, 0.08);
-  border-color: rgba(107, 118, 255, 0.1);
-  color: #6b76ff;
-}
-
-.forum-chip--slate {
-  background: rgba(140, 150, 176, 0.08);
-  border-color: rgba(140, 150, 176, 0.1);
-  color: #8c96b0;
-}
-
+.author-separator { color: #899693; }
+.forum-chip--coral { color: #855143; }
+.forum-chip--amber { color: #775b30; }
+.forum-chip--blue { color: #475f72; }
+.forum-chip--violet { color: #685476; }
+.post-body { align-items: flex-start; gap: 16rpx; margin-top: 9rpx; }
+.post-copy { flex: 1; min-width: 0; }
+.post-cover { width: 136rpx; height: 136rpx; border-radius: 10rpx; flex-shrink: 0; }
 .post-title,
 .post-summary,
 .post-time,
@@ -129,23 +93,24 @@ const handleClick = () => {
 }
 
 .post-title {
-  margin-top: 8rpx;
-  font-size: 26rpx;
+  font-size: 34rpx;
+  line-height: 1.42;
   font-weight: 700;
   color: $uni-text-color;
-  @include text-ellipsis(1);
+  @include text-ellipsis(2);
 }
 
 .post-summary {
   margin-top: 8rpx;
-  font-size: 22rpx;
+  font-size: 28rpx;
   line-height: 1.6;
   color: $uni-text-color-secondary;
   @include text-ellipsis(2);
 }
 
 .post-bottom {
-  align-items: flex-end;
+  align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 16rpx;
   margin-top: 14rpx;
@@ -160,7 +125,7 @@ const handleClick = () => {
 .meta-item,
 .meta-dot,
 .post-time {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: $uni-text-color-tertiary;
 }
 </style>

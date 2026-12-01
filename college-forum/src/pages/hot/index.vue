@@ -103,7 +103,7 @@ const goToPostDetail = (id: string) => {
 }
 
 .hero-card {
-  background: linear-gradient(135deg, #ff6f61 0%, #ff9c7f 42%, #ffca57 100%);
+  background: $campus-ink;
   color: #ffffff;
 }
 

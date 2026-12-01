@@ -21,7 +21,7 @@
 <style lang="scss" scoped>
 .settings-page { min-height:100vh; padding:24rpx; }
 .hero-card,.section-card { @include section-shell; padding:24rpx; margin-bottom:20rpx; }
-.hero-card { background: linear-gradient(135deg, #3ccf91 0%, #86e4c1 100%); color:#fff; }
+.hero-card { background: $campus-ink; color:#fff; }
 .hero-title { display:block; font-size:36rpx; font-weight:700; }
 .hero-subtitle { display:block; margin-top:10rpx; font-size:24rpx; color:rgba(255,255,255,0.84); }
 .status-row,.field-item { display:flex; align-items:center; justify-content:space-between; }

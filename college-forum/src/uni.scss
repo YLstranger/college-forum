@@ -3,44 +3,44 @@
  */
 
 /* color */
-$uni-color-primary: #ff6f61;
-$uni-color-primary-light: #ff9c7f;
-$uni-color-primary-dark: #db5144;
+$uni-color-primary: #ba4b3a;
+$uni-color-primary-light: #ef9987;
+$uni-color-primary-dark: #993525;
 $uni-color-success: #3ccf91;
 $uni-color-warning: #ffca57;
-$uni-color-error: #ff6f61;
-$uni-color-info: #4b6bfb;
+$uni-color-error: #b53632;
+$uni-color-info: #315575;
 
-$campus-primary: #ff6f61;
-$campus-secondary: #4b6bfb;
+$campus-primary: #ba4b3a;
+$campus-secondary: #315575;
 $campus-accent: #3ccf91;
 $campus-warm: #ffca57;
 $campus-success: #3ccf91;
 $campus-warning: #ffca57;
-$campus-error: #ff6f61;
+$campus-error: $uni-color-error;
 $campus-sky: #8fd3ff;
-$campus-ink: #1f2440;
-$campus-mist: #eef3ff;
+$campus-ink: #20384e;
+$campus-mist: #eaf0f3;
 
 /* text */
-$uni-text-color: #27304d;
-$uni-text-color-secondary: #59627f;
-$uni-text-color-tertiary: #8b93ab;
+$uni-text-color: #213448;
+$uni-text-color-secondary: #475c68;
+$uni-text-color-tertiary: #63747c;
 $uni-text-color-disabled: #c8cede;
 $uni-text-color-inverse: #ffffff;
 $uni-text-color-placeholder: #98a2bd;
 
 /* background */
 $uni-bg-color: #ffffff;
-$uni-bg-color-page: #f5f7ff;
-$uni-bg-color-grey: #f2f5ff;
+$uni-bg-color-page: #f2f4f3;
+$uni-bg-color-grey: #edf2f3;
 $uni-bg-color-hover: #e9efff;
 $uni-bg-color-mask: rgba(31, 36, 64, 0.4);
 $uni-bg-color-disabled: #f6f8ff;
 
 /* border */
-$uni-border-color: #dbe3ff;
-$uni-border-color-light: #ecf1ff;
+$uni-border-color: #d4dede;
+$uni-border-color-light: #e5eaea;
 $uni-border-color-dark: #bcc7e9;
 
 /* typography */
@@ -115,9 +115,9 @@ $uni-easing-emphasized: cubic-bezier(0.4, 0, 0, 1);
 $uni-easing-elastic: cubic-bezier(0.68, -0.55, 0.27, 1.55);
 
 /* content */
-$uni-color-title: #27304d;
+$uni-color-title: #213448;
 $uni-font-size-title: 20px;
-$uni-color-subtitle: #59627f;
+$uni-color-subtitle: #475c68;
 $uni-font-size-subtitle: 18px;
 $uni-color-paragraph: #38405e;
 $uni-font-size-paragraph: 16px;
@@ -178,7 +178,22 @@ $uni-font-size-paragraph: 16px;
 
 @mixin section-shell {
   position: relative;
-  border-radius: 28rpx;
+  border-radius: 20rpx;
   overflow: hidden;
-  @include frosted-card();
+  background: $uni-bg-color;
+  border: 1rpx solid $uni-border-color-light;
+}
+
+@mixin handbook-cover {
+  background: $campus-ink;
+  color: white;
+  border-radius: 8rpx 28rpx 28rpx 8rpx;
+  border-left: 8rpx solid #eb927b;
+  box-shadow: inset 8rpx 0 0 #304e64;
+}
+
+@mixin cover-title {
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-weight: 700;
+  letter-spacing: 2rpx;
 }

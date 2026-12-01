@@ -1,4 +1,9 @@
 ﻿{
+  "easycom": {
+    "custom": {
+      "^uni-(icons|popup|transition)$": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue"
+    }
+  },
   "pages": [
     {
       "path": "pages/login/index",
@@ -10,7 +15,7 @@
       "path": "pages/home/index",
       "style": {
         "navigationBarTitleText": "校园论坛",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black",
         "enablePullDownRefresh": true
       }
@@ -19,7 +24,7 @@
       "path": "pages/square/index",
       "style": {
         "navigationBarTitleText": "广场",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black",
         "enablePullDownRefresh": true
       }
@@ -28,7 +33,7 @@
       "path": "pages/message/index",
       "style": {
         "navigationBarTitleText": "消息",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black",
         "enablePullDownRefresh": true
       }
@@ -37,7 +42,7 @@
       "path": "pages/profile/index",
       "style": {
         "navigationBarTitleText": "我的",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -45,7 +50,7 @@
       "path": "pages/search/index",
       "style": {
         "navigationBarTitleText": "搜索",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -53,7 +58,7 @@
       "path": "pages/hot/index",
       "style": {
         "navigationBarTitleText": "热榜",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -61,7 +66,7 @@
       "path": "pages/square/metric",
       "style": {
         "navigationBarTitleText": "广场详情",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black",
         "enablePullDownRefresh": true
       }
@@ -76,7 +81,7 @@
       "path": "pages/publish/index",
       "style": {
         "navigationBarTitleText": "发布内容",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -84,7 +89,7 @@
       "path": "pages/chat/detail",
       "style": {
         "navigationBarTitleText": "聊天",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -92,7 +97,7 @@
       "path": "pages/contacts/index",
       "style": {
         "navigationBarTitleText": "联系人",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -100,7 +105,7 @@
       "path": "pages/notice/list",
       "style": {
         "navigationBarTitleText": "通知",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black",
         "enablePullDownRefresh": true
       }
@@ -109,7 +114,7 @@
       "path": "pages/settings/account",
       "style": {
         "navigationBarTitleText": "设置",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -117,7 +122,7 @@
       "path": "pages/settings/profile",
       "style": {
         "navigationBarTitleText": "个人信息",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -125,7 +130,7 @@
       "path": "pages/settings/certification",
       "style": {
         "navigationBarTitleText": "实名认证",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -133,7 +138,7 @@
       "path": "pages/settings/feedback",
       "style": {
         "navigationBarTitleText": "意见反馈",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -141,7 +146,7 @@
       "path": "pages/profile/fans",
       "style": {
         "navigationBarTitleText": "粉丝",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -149,7 +154,7 @@
       "path": "pages/profile/following",
       "style": {
         "navigationBarTitleText": "关注",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -157,7 +162,7 @@
       "path": "pages/profile/likes",
       "style": {
         "navigationBarTitleText": "我的点赞",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -165,7 +170,7 @@
       "path": "pages/profile/receivedLikes",
       "style": {
         "navigationBarTitleText": "收到的赞",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -173,7 +178,7 @@
       "path": "pages/profile/collections",
       "style": {
         "navigationBarTitleText": "我的收藏",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -181,7 +186,7 @@
       "path": "pages/profile/post-manage",
       "style": {
         "navigationBarTitleText": "我的帖子",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -189,7 +194,7 @@
       "path": "pages/profile/history",
       "style": {
         "navigationBarTitleText": "浏览历史",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     },
@@ -197,7 +202,7 @@
       "path": "pages/profile/user-home",
       "style": {
         "navigationBarTitleText": "TA的主页",
-        "navigationBarBackgroundColor": "#f5f7ff",
+        "navigationBarBackgroundColor": "#f2f4f3",
         "navigationBarTextStyle": "black"
       }
     }
@@ -205,14 +210,14 @@
   "globalStyle": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "校园论坛",
-    "navigationBarBackgroundColor": "#f5f7ff",
-    "backgroundColor": "#f5f7ff",
+    "navigationBarBackgroundColor": "#f2f4f3",
+    "backgroundColor": "#f2f4f3",
     "backgroundTextStyle": "dark",
     "onReachBottomDistance": 50
   },
   "tabBar": {
-    "color": "#97a0b8",
-    "selectedColor": "#ff6f61",
+    "color": "#63747c",
+    "selectedColor": "#ba4b3a",
     "backgroundColor": "#fefeff",
     "borderStyle": "white",
     "list": [

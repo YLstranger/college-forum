@@ -1,6 +1,4 @@
 <template>
-  <page-meta page-style="background-color: #f7f8ff;"></page-meta>
-
   <view class="user-home-page">
     <view class="hero-card">
       <view class="hero-mask"></view>
@@ -273,7 +271,7 @@ onShow(() => {
 .user-home-page {
   min-height: 100vh;
   padding: calc(var(--status-bar-height) + 18rpx) 24rpx 32rpx;
-  background: #f7f8ff;
+  background: $uni-bg-color-page;
 }
 
 .hero-card,
@@ -285,12 +283,7 @@ onShow(() => {
   position: relative;
   overflow: hidden;
   min-height: 306rpx;
-  background: linear-gradient(
-          135deg,
-          rgba(76, 103, 246, 0.96) 0%,
-          rgba(124, 136, 255, 0.92) 56%,
-          rgba(255, 159, 132, 0.9) 100%
-  );
+  background: $campus-ink;
   box-shadow: 0 22rpx 46rpx rgba(83, 101, 224, 0.2);
 }
 

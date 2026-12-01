@@ -1,52 +1,20 @@
 <template>
   <view class="publish-page">
     <view class="publish-scroll">
-      <view class="hero-card">
-        <view class="hero-top">
-          <view>
-            <text class="hero-title">发布帖子</text>
-            <text class="hero-subtitle">先把内容说明白，再选择合适的板块发布，当前版本已经接通真实发帖接口。</text>
-          </view>
-          <view class="hero-badge">{{ titleCount }}/40</view>
-        </view>
-
-        <view class="hero-tags">
-          <view class="hero-tag">校园日常</view>
-          <view class="hero-tag">课程互助</view>
-          <view class="hero-tag">二手交易</view>
-          <view class="hero-tag">社团活动</view>
-        </view>
-      </view>
-
       <view class="section-card">
-        <view class="section-heading">
-          <view>
-            <text class="section-title">帖子信息</text>
-            <text class="section-subtitle">标题和板块会决定内容先被哪些同学看到</text>
-          </view>
-        </view>
-
         <view class="info-grid">
           <view class="field-block field-surface">
-            <view class="field-caption">
-              <text class="field-kicker">基础设置</text>
-              <text class="field-tip">默认折叠</text>
-            </view>
             <text class="field-label">发布板块</text>
             <view class="picker-input" @click="openForumSheet">
               <view class="picker-main">
                 <text class="picker-value">{{ currentForumName }}</text>
-                <text class="picker-hint">点击选择具体板块</text>
               </view>
               <text class="picker-arrow">></text>
             </view>
+            <text v-if="submitted && !form.forumId" class="field-error">请选择发布板块</text>
           </view>
 
           <view class="field-block field-surface">
-            <view class="field-caption">
-              <text class="field-kicker">内容摘要</text>
-              <text class="field-tip">控制在 40 字内</text>
-            </view>
             <view class="field-heading">
               <text class="field-label">帖子标题</text>
               <text class="field-count">{{ titleCount }}/40</text>
@@ -59,6 +27,7 @@
                 placeholder="一句话概括你想表达的内容"
               />
             </view>
+            <text v-if="submitted && !form.title.trim()" class="field-error">请输入帖子标题</text>
           </view>
         </view>
       </view>
@@ -69,7 +38,6 @@
             <text class="section-title">正文内容</text>
             <text class="section-subtitle">写清楚背景、诉求或者想交流的重点</text>
           </view>
-          <view class="tone-pill">建议真诚表达</view>
         </view>
 
         <textarea
@@ -79,34 +47,11 @@
           auto-height
           placeholder="比如：事情背景、时间地点、你已经尝试过什么、希望大家怎么帮助你。"
         />
+        <text v-if="submitted && !form.content.trim()" class="field-error">请输入帖子正文</text>
 
         <view class="content-footer">
           <text class="content-tip">提交后默认进入待审核状态</text>
           <text class="content-count">{{ contentCount }}/1000</text>
-        </view>
-      </view>
-
-      <view class="section-card">
-        <view class="section-heading">
-          <view>
-            <text class="section-title">发布建议</text>
-            <text class="section-subtitle">先检查一遍，能显著降低被打回的概率</text>
-          </view>
-        </view>
-
-        <view class="check-list">
-          <view class="check-item">
-            <view class="check-dot check-blue"></view>
-            <text class="check-text">标题尽量带具体对象，不要只写“求助”“急问”这类泛化词。</text>
-          </view>
-          <view class="check-item">
-            <view class="check-dot check-orange"></view>
-            <text class="check-text">正文说明前因后果，别人更容易给出有效回复。</text>
-          </view>
-          <view class="check-item">
-            <view class="check-dot check-green"></view>
-            <text class="check-text">当前页面先聚焦文本发帖，图片上传和草稿箱后续继续接入。</text>
-          </view>
         </view>
       </view>
 
@@ -123,17 +68,17 @@
       </view>
     </view>
 
-    <view v-if="forumSheetVisible" class="sheet-mask" @click="closeForumSheet"></view>
-    <view v-if="forumSheetVisible" class="forum-sheet">
+    <uni-popup ref="forumPopup" type="bottom" background-color="#ffffff" border-radius="24rpx 24rpx 0 0">
+      <view class="forum-sheet">
       <view class="sheet-header">
         <view>
           <text class="sheet-title">选择发布板块</text>
-          <text class="sheet-subtitle">默认先展示常用板块，展开后可查看全部</text>
         </view>
         <view class="sheet-close" @click="closeForumSheet">×</view>
       </view>
 
-      <view class="sheet-list">
+      <scroll-view class="sheet-list" scroll-y>
+        <text v-if="!forums.length" class="sheet-option-desc">暂无可选板块</text>
         <view
           v-for="item in forums"
           :key="item.id"
@@ -143,12 +88,13 @@
         >
           <view class="sheet-option-main">
             <text class="sheet-option-name">{{ item.forumName }}</text>
-            <text class="sheet-option-desc">{{ item.description || "适合发布相关主题内容" }}</text>
+            <text v-if="item.description" class="sheet-option-desc">{{ item.description }}</text>
           </view>
           <view class="sheet-option-check">{{ item.id === form.forumId ? "✓" : "" }}</view>
         </view>
+      </scroll-view>
       </view>
-    </view>
+    </uni-popup>
   </view>
 </template>
 
@@ -161,7 +107,8 @@ import {ensureAuthorized} from "@/utils/auth";
 
 const forums = ref<ForumItem[]>([]);
 const loading = ref(false);
-const forumSheetVisible = ref(false);
+const submitted = ref(false);
+const forumPopup = ref<{ open: () => void; close: () => void } | null>(null);
 
 const form = reactive({
   forumId: "",
@@ -184,19 +131,22 @@ const loadForums = async () => {
 };
 
 const openForumSheet = () => {
-  forumSheetVisible.value = true;
+  uni.hideKeyboard();
+  forumPopup.value?.open();
 };
 
 const closeForumSheet = () => {
-  forumSheetVisible.value = false;
+  forumPopup.value?.close();
 };
 
 const selectForum = (item: ForumItem) => {
   form.forumId = item.id;
-  forumSheetVisible.value = false;
+  forumPopup.value?.close();
 };
 
 const submitPost = async () => {
+  if (loading.value) return;
+  submitted.value = true;
   if (!form.forumId) {
     uni.showToast({ title: "请选择板块", icon: "none" });
     return;
@@ -230,6 +180,12 @@ onShow(() => {
 </script>
 
 <style lang="scss" scoped>
+.field-error {
+  display: block;
+  margin-top: 8rpx;
+  color: $uni-color-error;
+  font-size: 26rpx;
+}
 .publish-page {
   min-height: 100vh;
 }
@@ -240,22 +196,13 @@ onShow(() => {
   box-sizing: border-box;
 }
 
-.hero-card,
 .section-card {
   @include section-shell;
   padding: 28rpx;
   margin-bottom: 24rpx;
 }
 
-.hero-card {
-  background:
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.34), transparent 28%),
-    linear-gradient(145deg, rgba(75, 107, 251, 0.96) 0%, rgba(143, 211, 255, 0.88) 100%);
-  color: #ffffff;
-}
 
-.hero-top,
-.hero-tags,
 .section-heading,
 .field-heading,
 .content-footer,
@@ -263,7 +210,6 @@ onShow(() => {
   display: flex;
 }
 
-.hero-top,
 .section-heading,
 .field-heading,
 .content-footer,
@@ -272,8 +218,6 @@ onShow(() => {
   gap: 16rpx;
 }
 
-.hero-title,
-.hero-subtitle,
 .section-title,
 .section-subtitle,
 .field-label,
@@ -281,48 +225,15 @@ onShow(() => {
 .content-tip,
 .content-count,
 .submit-title,
-.submit-desc,
-.check-text {
+.submit-desc {
   display: block;
 }
 
-.hero-title {
-  font-size: 40rpx;
-  font-weight: 700;
-}
 
-.hero-subtitle {
-  margin-top: 12rpx;
-  font-size: 24rpx;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.88);
-}
 
-.hero-badge,
-.hero-tag,
-.tone-pill {
-  border-radius: 999rpx;
-}
 
-.hero-badge {
-  flex-shrink: 0;
-  height: fit-content;
-  padding: 12rpx 18rpx;
-  background: rgba(255, 255, 255, 0.18);
-  font-size: 22rpx;
-}
 
-.hero-tags {
-  flex-wrap: wrap;
-  gap: 12rpx;
-  margin-top: 24rpx;
-}
 
-.hero-tag {
-  padding: 10rpx 18rpx;
-  background: rgba(255, 255, 255, 0.16);
-  font-size: 22rpx;
-}
 
 .section-title {
   font-size: 32rpx;
@@ -353,27 +264,9 @@ onShow(() => {
   background: linear-gradient(180deg, rgba(247, 249, 255, 0.98) 0%, rgba(241, 245, 255, 0.92) 100%);
 }
 
-.field-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 18rpx;
-}
 
-.field-kicker,
-.field-tip {
-  display: block;
-  font-size: 20rpx;
-}
 
-.field-kicker {
-  color: $campus-secondary;
-  font-weight: 600;
-}
 
-.field-tip {
-  color: $uni-text-color-tertiary;
-}
 
 .field-label {
   font-size: 26rpx;
@@ -433,8 +326,7 @@ onShow(() => {
   min-width: 0;
 }
 
-.picker-value,
-.picker-hint {
+.picker-value {
   display: block;
 }
 
@@ -443,41 +335,18 @@ onShow(() => {
   color: $uni-text-color;
 }
 
-.picker-hint {
-  margin-top: 8rpx;
-  font-size: 20rpx;
-  color: $uni-text-color-tertiary;
-}
 
 .picker-arrow {
   color: $uni-text-color-tertiary;
   font-size: 24rpx;
 }
 
-.forum-option-check {
-  width: 40rpx;
-  height: 40rpx;
-  border-radius: 50%;
-  background: rgba(75, 107, 251, 0.12);
-  color: $campus-secondary;
-  font-size: 24rpx;
-  line-height: 40rpx;
-  text-align: center;
-  flex-shrink: 0;
-}
 
 .text-area {
   min-height: 300rpx;
   line-height: 1.8;
 }
 
-.tone-pill {
-  height: fit-content;
-  padding: 10rpx 16rpx;
-  background: rgba(75, 107, 251, 0.1);
-  color: $campus-secondary;
-  font-size: 20rpx;
-}
 
 .content-footer {
   align-items: center;
@@ -489,48 +358,12 @@ onShow(() => {
   color: $uni-text-color-secondary;
 }
 
-.check-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16rpx;
-  margin-top: 22rpx;
-}
 
-.check-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 16rpx;
-  padding: 22rpx 20rpx;
-  border-radius: 24rpx;
-  background: $uni-bg-color-grey;
-}
 
-.check-dot {
-  width: 16rpx;
-  height: 16rpx;
-  margin-top: 10rpx;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 
-.check-blue {
-  background: $campus-secondary;
-}
 
-.check-orange {
-  background: $campus-primary;
-}
 
-.check-green {
-  background: $campus-accent;
-}
 
-.check-text {
-  flex: 1;
-  font-size: 24rpx;
-  line-height: 1.7;
-  color: $uni-text-color-secondary;
-}
 
 .safe-area {
   height: 24rpx;
@@ -574,30 +407,15 @@ onShow(() => {
   height: 88rpx;
   padding: 0 28rpx;
   border-radius: 24rpx;
-  background: linear-gradient(135deg, $campus-primary 0%, $uni-color-primary-light 100%);
+  background: $campus-ink;
   color: #ffffff;
   font-size: 26rpx;
   font-weight: 700;
-  box-shadow: 0 18rpx 34rpx rgba(255, 111, 97, 0.24);
-}
-
-.sheet-mask {
-  position: fixed;
-  inset: 0;
-  background: rgba(20, 26, 48, 0.38);
-  z-index: 70;
+  box-shadow: none;
 }
 
 .forum-sheet {
-  position: fixed;
-  left: 20rpx;
-  right: 20rpx;
-  bottom: 20rpx;
-  z-index: 71;
-  padding: 28rpx;
-  border-radius: 32rpx;
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 24rpx 50rpx rgba(34, 50, 94, 0.18);
+  padding: 28rpx 32rpx;
 }
 
 .sheet-header,
@@ -612,10 +430,8 @@ onShow(() => {
 }
 
 .sheet-title,
-.sheet-subtitle,
 .sheet-option-name,
-.sheet-option-desc,
-.sheet-toggle-text {
+.sheet-option-desc {
   display: block;
 }
 
@@ -625,11 +441,6 @@ onShow(() => {
   color: $uni-text-color;
 }
 
-.sheet-subtitle {
-  margin-top: 8rpx;
-  font-size: 22rpx;
-  color: $uni-text-color-tertiary;
-}
 
 .sheet-close {
   width: 60rpx;
@@ -643,14 +454,8 @@ onShow(() => {
   flex-shrink: 0;
 }
 
-.sheet-list {
-  margin-top: 24rpx;
-  display: flex;
-  flex-direction: column;
-  gap: 14rpx;
-  max-height: 520rpx;
-  overflow-y: auto;
-}
+.sheet-list { margin-top: 12rpx; max-height: 52vh; }
+.sheet-option + .sheet-option { margin-top: 12rpx; }
 
 .sheet-option {
   gap: 18rpx;

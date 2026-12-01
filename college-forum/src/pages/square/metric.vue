@@ -38,7 +38,7 @@
               mode="aspectFill"
               class="forum-icon-image"
             />
-            <u-icon v-else name="grid" size="18" color="#4b6bfb"></u-icon>
+            <uni-icons v-else type="list" size="18" color="#4b6bfb"></uni-icons>
           </view>
           <view class="forum-info">
             <text class="forum-name">{{ forum.forumName }}</text>
@@ -244,8 +244,7 @@ onPullDownRefresh(() => {
   padding: 28rpx;
   margin-bottom: 20rpx;
   background:
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.28), transparent 24%),
-    linear-gradient(145deg, rgba(75, 107, 251, 0.96) 0%, rgba(143, 211, 255, 0.88) 100%);
+    $campus-ink;
   color: #ffffff;
 }
 

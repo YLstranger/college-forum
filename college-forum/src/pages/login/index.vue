@@ -2,13 +2,13 @@
   <view class="login-page">
     <view class="login-hero">
       <text class="login-title">校园论坛</text>
-      <text class="login-subtitle">登录后即可进入论坛、广场、消息等功能页面。</text>
+      <text class="login-subtitle">使用校园论坛账号登录</text>
     </view>
 
     <view class="login-card">
       <view class="login-field">
         <text class="field-label">账号</text>
-        <input v-model="form.username" class="field-input" placeholder="请输入已存在的用户名" />
+        <input v-model="form.username" class="field-input" placeholder="请输入用户名" />
       </view>
       <view class="login-field">
         <text class="field-label">密码</text>
@@ -17,9 +17,9 @@
 
       <view class="tenant-tip">当前租户：{{ tenantId }}</view>
 
-      <view class="login-btn" @click="handleLogin">
+      <button class="login-btn" :disabled="loading" @click="handleLogin">
         <text>{{ loading ? "登录中..." : "登录" }}</text>
-      </view>
+      </button>
     </view>
   </view>
 </template>
@@ -42,6 +42,7 @@ const form = reactive({
 });
 
 const handleLogin = async () => {
+  if (loading.value) return;
   if (!form.username.trim() || !form.password.trim()) {
     uni.showToast({ title: "请输入账号和密码", icon: "none" });
     return;
@@ -80,21 +81,23 @@ onShow(() => {
 <style lang="scss" scoped>
 .login-page {
   min-height: 100vh;
-  padding: calc(var(--status-bar-height) + 56rpx) 24rpx 24rpx;
+  padding: calc(var(--status-bar-height) + 56rpx) 46rpx 24rpx;
   background:
-    radial-gradient(circle at top left, rgba(143, 211, 255, 0.4), transparent 30%),
-    linear-gradient(180deg, #f5f7ff 0%, #eef3ff 100%);
+    $uni-bg-color-page;
 }
 
 .login-hero {
-  padding: 24rpx 8rpx 36rpx;
+  border-bottom: 1rpx solid $uni-border-color;
+  margin: 4vh 0 24rpx;
+  padding: 32rpx 0;
 }
 
 .login-title {
   display: block;
-  font-size: 56rpx;
+  letter-spacing: 1rpx;
+  font-size: 60rpx;
   font-weight: 700;
-  color: #27304d;
+  color: $uni-text-color;
 }
 
 .login-subtitle {
@@ -102,14 +105,14 @@ onShow(() => {
   margin-top: 12rpx;
   font-size: 26rpx;
   line-height: 1.6;
-  color: #697289;
+  color: $uni-text-color-secondary;
 }
 
 .login-card {
-  padding: 28rpx;
-  border-radius: 32rpx;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 24rpx 48rpx rgba(75, 107, 251, 0.12);
+  padding: 8rpx 0;
+  border-radius: 20rpx;
+  background: transparent;
+
 }
 
 .login-field {
@@ -119,9 +122,9 @@ onShow(() => {
 .field-label {
   display: block;
   margin-bottom: 10rpx;
-  font-size: 24rpx;
+  font-size: 28rpx;
   font-weight: 600;
-  color: #27304d;
+  color: $uni-text-color;
 }
 
 .field-input {
@@ -130,8 +133,8 @@ onShow(() => {
   padding: 0 20rpx;
   border-radius: 24rpx;
   background: #f4f6fb;
-  font-size: 24rpx;
-  color: #27304d;
+  font-size: 28rpx;
+  color: $uni-text-color;
 }
 
 .tenant-tip {
@@ -147,7 +150,7 @@ onShow(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ff6f61 0%, #4b6bfb 100%);
+  background: #294b48;
   color: #fff;
   font-size: 28rpx;
   font-weight: 700;
